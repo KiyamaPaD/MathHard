@@ -6068,6 +6068,7 @@ ${details}`);
 
       const html=buildLessonHTML(item);
       content.innerHTML=html;
+      if (content.querySelector("[data-mh-c7-quadratic-lab]")) import("./quadratic-labs.js?v=20261218").then(({mountQuadraticLabs}) => { if (drawer?.dataset.workspaceItemId === (item.id || "")) mountQuadraticLabs(content, LANG); }).catch(error => console.error("Quadratic lab failed:", error));
       if(content.querySelector("[data-mh-function-machine],[data-mh-function-mapping]")) import("./function-intro-explorer.js?v=152").then(({mountFunctionIntroExplorers})=>mountFunctionIntroExplorers(content)).catch(e=>console.error("Function intro explorer failed:",e));
       if(content.querySelector("[data-mh-function-representation-lab],[data-mh-function-vertical-test]")) import("./function-graph-explorer.js?v=155").then(({mountFunctionGraphExplorers})=>mountFunctionGraphExplorers(content));
       if(content.querySelector("[data-mh-function-graph-reader],[data-mh-function-zero-touch],[data-mh-standard-function-gallery]")) import("./function-graph-reader.js?v=160").then(({mountFunctionGraphReader})=>mountFunctionGraphReader(content));

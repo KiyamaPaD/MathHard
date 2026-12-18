@@ -1,0 +1,41 @@
+/* C7 interactive graphing labs; reuse platform text/surface variables. */
+.mh-c7-lab-section{margin:26px 0;padding:14px 0;border-top:1px solid var(--border)}
+.mh-c7-lab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;overflow:hidden}
+.mh-c7-lab__heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.mh-c7-lab__heading strong{font-size:1.08rem}
+.mh-c7-lab__heading button{border:1px solid var(--border);border-radius:8px;padding:7px 11px;background:var(--bg);color:var(--text);cursor:pointer}
+.mh-c7-lab__heading button:hover,.mh-c7-lab__heading button:focus-visible{border-color:var(--accent)}
+.mh-c7-lab__controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin-bottom:16px}
+.mh-c7-lab__controls label{display:grid;gap:7px;color:var(--text);font-weight:600;font-size:.9rem}
+.mh-c7-lab__controls output{font-variant-numeric:tabular-nums}
+.mh-c7-lab__controls input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.mh-c7-lab__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(170px,1fr);gap:15px;align-items:start}
+.mh-c7-lab__canvas{min-width:0;overflow:hidden}
+.mh-c7-graph{width:100%;height:auto;display:block;background:color-mix(in srgb,var(--bg) 86%,var(--card));border-radius:12px}
+.mh-c7-graph-grid{stroke:var(--border);stroke-width:1;opacity:.7}
+.mh-c7-graph-axis{stroke:var(--muted);stroke-width:1.7}
+.mh-c7-graph-curve{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round}
+.mh-c7-graph-line{stroke:#d97706;stroke-width:2.8;stroke-dasharray:7 5}
+.mh-c7-graph-root{fill:#e11d48;stroke:var(--card);stroke-width:2}
+.mh-c7-graph-vertex{fill:#16a34a;stroke:var(--card);stroke-width:2}
+.mh-c7-graph-hit{fill:#d97706;stroke:var(--card);stroke-width:2}
+.mh-c7-graph-tick,.mh-c7-graph-label{fill:var(--text);font-size:11px;text-anchor:middle;user-select:none}
+.mh-c7-lab__aside{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.mh-c7-lab__formula{overflow-x:auto;padding:8px 0}
+.mh-c7-lab__aside .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden}
+.mh-c7-lab__note{margin:12px 0 0;color:var(--muted);font-size:.85rem}
+.mh-c7-summary .mh-c7-summary-deep{margin-top:28px;border:1px solid var(--border);border-radius:12px;padding:14px}
+.mh-c7-summary .mh-c7-summary-deep summary{cursor:pointer;font-weight:750;line-height:1.5}
+.mh-c7-summary-deep__content{padding-top:16px}
+@media(max-width:730px){.mh-c7-lab__grid{grid-template-columns:1fr}.mh-c7-lab{padding:12px}.mh-c7-lab__controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mh-c7-lab__table-wrap{max-width:100%;overflow-x:auto;margin-top:12px}
+.mh-c7-lab__table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.75rem}
+.mh-c7-lab__table td,.mh-c7-lab__table th{border:1px solid var(--border);padding:4px 6px;text-align:center}
+.mh-c7-symmetry-axis{stroke:#d97706;stroke-width:2;stroke-dasharray:6 4}
+.mh-c7-graph-curve.mh-c7-positive{stroke:#15803d}
+.mh-c7-graph-curve.mh-c7-negative{stroke:#dc2626}
+.mh-c7-positive-text{color:#15803d;font-weight:700}
+.mh-c7-negative-text{color:#dc2626;font-weight:700}
+.mh-c7-vertical{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.mh-c7-lab input:disabled{opacity:.45;cursor:not-allowed}
