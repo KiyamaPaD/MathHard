@@ -319,6 +319,16 @@ export function mountLessonPolish({ root, lesson, language = "ro", viewer = root
   if(root.querySelector("[data-mh-function-inverse-lab]")) import("./function-inverse-explorer.js?v=175").then(({mountFunctionInverseExplorers})=>mountFunctionInverseExplorers(root));
   if(root.querySelector("[data-mh-equation-balance]")) import("./equation-balance-explorer.js?v=180").then(({mountEquationBalanceExplorers})=>mountEquationBalanceExplorers(root));
 
+  // Quadratic labs remain entirely outside the eager application graph.
+  const quadraticHost = root.querySelector("[data-mh-c7-quadratic-lab]");
+  if (quadraticHost) {
+    import("./quadratic-labs.js?v=20261218").then(({ mountQuadraticLabs }) => {
+      if (root.contains(quadraticHost) && root.closest("#drawer")?.dataset.workspaceItemId === lesson.id) {
+        mountQuadraticLabs(root, language);
+      }
+    }).catch(error => console.error("Quadratic lab failed:", error));
+  }
+
   const explicit = [...root.querySelectorAll("[data-mh-anchor]")];
   explicit.forEach((marker) => {
     const anchor = slugify(marker.dataset.mhAnchor);
@@ -456,3 +466,4 @@ export function enhanceContextualContent(root, language = "ro") {
   enhanceGlossary(root, language);
   enhanceCopyables(root, language);
 }
+

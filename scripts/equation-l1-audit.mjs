@@ -42,7 +42,7 @@ if (externalSqlAvailable) {
 
 pass("interactive selector registers balance host", controller.includes('"[data-mh-equation-balance]"'));
 pass("balance module is lazy-loaded", controller.includes('import("./equation-balance-explorer.js?v=180")'));
-pass("app cache-busts learning polish at v180", app.includes('import("./learning-polish-controller.js?v=180")'));
+pass("app cache-busts learning polish at v181", app.includes('import("./learning-polish-controller.js?v=181")'));
 pass("app does not eagerly import balance module", !app.includes('from "./equation-balance-explorer.js') && !app.includes('import "./equation-balance-explorer.js'));
 pass("visual module exports the mount function", visual.includes("export function mountEquationBalanceExplorers"));
 pass("visual supports reset contract", visual.includes('mathhard:interactive-reset'));
@@ -58,3 +58,4 @@ if (errors.length) {
 } else {
   console.log("MathHard equation L1 audit passed.");
 }
+
