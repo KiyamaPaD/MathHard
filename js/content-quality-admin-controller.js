@@ -86,8 +86,30 @@ function previewDocument(preview, language) {
       <ol>${items.slice(0, 20).map((item) => `<li>${escapeHtml(item.prompt_en || item.prompt_ro || item.title_en || item.title_ro || item.id || "Item")}</li>`).join("")}</ol>`;
   }
 
-  return `<!doctype html><html lang="${english ? "en" : "ro"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-    body{font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.6;color:#111;background:#fff}h1{line-height:1.2}img{max-width:100%}code{white-space:pre-wrap}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}
+  // The sandboxed iframe stays script-free. Render KaTeX in an inert
+  // template before serialization so the preview shows actual notation.
+  if (typeof globalThis.renderMathInElement === "function") {
+    try {
+      const template = document.createElement("template");
+      template.innerHTML = body;
+      globalThis.renderMathInElement(template.content, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false,
+        ignoredTags: ["script", "noscript", "style", "textarea"]
+      });
+      body = template.innerHTML;
+    } catch (error) {
+      console.warn("Student preview math rendering failed:", error);
+    }
+  }
+
+  return `<!doctype html><html lang="${english ? "en" : "ro"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>
+    body{font-family:system-ui,sans-serif;margin:0;padding:24px;line-height:1.6;color:#111;background:#fff}h1{line-height:1.2}img,svg{max-width:100%;height:auto}.katex-display{overflow-x:auto;overflow-y:hidden}.mh-c7-static-graph{max-width:100%;margin:12px auto}code{white-space:pre-wrap}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px}
   </style></head><body><h1>${escapeHtml(title)}</h1>${body}</body></html>`;
 }
 
@@ -664,3 +686,4 @@ export function createContentQualityAdminController({
     }
   };
 }
+

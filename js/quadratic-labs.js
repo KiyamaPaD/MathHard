@@ -38,7 +38,6 @@ function mount(host,language){
   if(host.dataset.mhC7Mounted==='1')return;
   const mode=host.dataset.mhC7QuadraticLab;
   if(!['coefficients','vertex','sign','intersections'].includes(mode))return;
-  host.dataset.mhC7Mounted='1';
   const uid='mh-c7-'+(++nextClip), en=String(language||document.documentElement.lang).startsWith('en');
   const t=(ro,english)=>en?english:ro;const lineMode=mode==='intersections';
   const defaults=lineMode?{m:0,n:2,vertical:false}:mode==='vertex'?{a:1,b:-4,c:3}:{a:1,b:-2,c:-3};
@@ -71,6 +70,17 @@ function mount(host,language){
   host.querySelectorAll('[data-c7-input]').forEach(input=>input.addEventListener('input',()=>{let k=input.dataset.c7Input;state[k]=k==='a'?avals[Number(input.value)]:Number(input.value);render();}));
   const vert=host.querySelector('[data-c7-vertical]');vert?.addEventListener('change',()=>{state.vertical=vert.checked;render();});
   function reset(){Object.assign(state,defaults);host.querySelectorAll('[data-c7-input]').forEach(i=>i.value=String(inputValue(i.dataset.c7Input)));if(vert)vert.checked=false;render();}
-  host.querySelector('[data-c7-reset]').addEventListener('click',reset);host.addEventListener('mathhard:interactive-reset',reset);render();
+  host.querySelector('[data-c7-reset]').addEventListener('click',reset);host.addEventListener('mathhard:interactive-reset',reset);render();host.dataset.mhC7Mounted='1';
 }
-export function mountQuadraticLabs(root=document,language){root.querySelectorAll('[data-mh-c7-quadratic-lab]').forEach(h=>mount(h,language));}
+export function mountQuadraticLabs(root=document,language){
+  root.querySelectorAll('[data-mh-c7-quadratic-lab]').forEach(host=>{
+    if(host.dataset.mhC7Mounted==='1')return;
+    const fallback=host.innerHTML;
+    try{mount(host,language);}
+    catch(error){
+      delete host.dataset.mhC7Mounted;
+      host.innerHTML=fallback;
+      console.error('Quadratic lab mount failed:',error);
+    }
+  });
+}

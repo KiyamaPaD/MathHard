@@ -39,3 +39,14 @@
 .mh-c7-negative-text{color:#dc2626;font-weight:700}
 .mh-c7-vertical{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .mh-c7-lab input:disabled{opacity:.45;cursor:not-allowed}
+
+/* Author-authored static diagrams and the progressive lab fallback. */
+.mh-c7-static-graph{margin:14px auto;overflow-x:auto!important;max-inline-size:100%}
+.mh-c7-static-graph svg{display:block;width:100%;height:auto}
+.mh-c7-static-graph figcaption{font-size:.9rem;color:var(--muted);margin:7px 0}
+@media(max-width:600px){
+  .mh-c7-static-graph svg[viewBox="0 0 620 250"],
+  .mh-c7-static-graph svg[viewBox="0 0 680 245"],
+  .mh-c7-static-graph svg[viewBox="0 0 700 255"],
+  .mh-c7-static-graph svg[viewBox="0 0 700 210"]{min-width:500px}
+}
